@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+</head>
+<body>
+    <button class="w3-btn w3-white w3-border w3-border-green w3-round-large">
+    <a href="{% url 'blog:post_add' %}">Create Post</a>
+    </button>
+    {% for post in posts %}
+    <p></p>
+    <button class="w3-btn w3-black w3-border w3-border-yellow w3-round-large">
+    <a href="{% url 'blog:post_detail' post.pk  %}">{{post.subject}}</a>
+    </button>        
+    {% endfor %}
+</body>
+</html>

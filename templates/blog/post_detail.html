@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/vs2015.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <title>Document</title>
+</head>
+<body>
+    <h1>{{post.subject}}</h1>
+    {{post.content.html | safe}}
+
+    <button class="w3-btn w3-white w3-border w3-border-blue w3-round-large">
+    <a href="{% url 'blog:post_edit' post.pk  %}">Update</a>
+    </button> 
+    <button class="w3-btn w3-white w3-border w3-border-red w3-round-large">
+    <a href="{% url 'blog:post_delete' post.pk  %}">Delete</a>
+    </button> 
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        // Select all <pre> elements with class "ql-syntax"
+        const preElements = document.querySelectorAll("pre.ql-syntax");
+
+        preElements.forEach(pre => {
+            // Get the current content inside <pre>
+            const content = pre.innerHTML;
+
+            // Replace it with <code> wrapping
+            pre.innerHTML = `<code>${content}</code>`;
+        });
+        });
+
+    </script>
+</body>
+</html>
